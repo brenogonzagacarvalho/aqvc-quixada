@@ -40,6 +40,13 @@
             <v-list-item @click="currentTab = 'athletes'">Atletas</v-list-item>
             <v-list-item @click="currentTab = 'competitions'">Competições</v-list-item>
             <v-list-item @click="currentTab = 'partners'">Parcerias</v-list-item>
+            <v-divider class="my-2"></v-divider>
+            <v-list-item @click="currentTab = 'admin'">
+              <template v-slot:prepend>
+                <v-icon color="primary">mdi-shield-account</v-icon>
+              </template>
+              Painel Admin
+            </v-list-item>
           </v-list>
           </v-menu>
         </div>
