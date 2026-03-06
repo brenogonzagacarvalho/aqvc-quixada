@@ -22,7 +22,7 @@
 
         <v-spacer />
 
-        <div class="hidden-sm-and-down">
+        <div class="hidden md:flex items-center">
           <v-btn variant="text" class="nav-btn" @click="currentTab = 'home'">Início</v-btn>
           <v-btn variant="text" class="nav-btn" @click="currentTab = 'athletes'">Atletas</v-btn>
           <v-btn variant="text" class="nav-btn" @click="currentTab = 'competitions'">Competições</v-btn>
@@ -30,7 +30,8 @@
           <v-btn variant="text" class="nav-btn" @click="currentTab = 'admin'"><v-icon>mdi-shield-account</v-icon></v-btn>
         </div>
 
-        <v-menu class="hidden-md-and-up">
+        <div class="md:hidden">
+          <v-menu>
           <template v-slot:activator="{ props }">
             <v-btn icon="mdi-menu" v-bind="props" color="primary"></v-btn>
           </template>
@@ -40,7 +41,8 @@
             <v-list-item @click="currentTab = 'competitions'">Competições</v-list-item>
             <v-list-item @click="currentTab = 'partners'">Parcerias</v-list-item>
           </v-list>
-        </v-menu>
+          </v-menu>
+        </div>
       </v-container>
     </v-app-bar>
 
@@ -57,14 +59,14 @@
                   alt="AQVC Fox Mascot"
                 />
                 
-                <v-card flat class="glass-card pa-8 rounded-xl border-primary">
-                  <h1 class="text-h1 font-weight-black text-primary mb-4 text-glow">
+                <v-card flat class="glass-card pa-4 pa-sm-8 rounded-xl border-primary">
+                  <h1 class="text-5xl md:text-9xl font-black text-primary mb-4 text-glow">
                     AQVC
                   </h1>
-                  <h2 class="text-h4 text-white font-weight-medium mb-6">
+                  <h2 class="text-xl md:text-4xl text-white font-medium mb-6">
                     Associação Quixadaense de Voleibol e Cidadania
                   </h2>
-                  <p class="text-body-1 text-grey-lighten-2 mb-10 max-w-2xl mx-auto opacity-90">
+                  <p class="text-base md:text-lg text-grey-lighten-2 mb-8 md:mb-10 max-w-2xl mx-auto opacity-90 px-2">
                     Transformando vidas através do esporte. Nossa missão é unir o vôlei e a cidadania em Quixadá para construir um futuro brilhante para nossos atletas.
                   </p>
                   
