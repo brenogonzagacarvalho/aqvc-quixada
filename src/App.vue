@@ -7,30 +7,32 @@
       <div class="stars3"></div>
     </div>
 
-    <v-app-bar flat color="secondary" border class="glass-bar">
+    <v-app-bar flat color="secondary" border class="glass-bar" height="80">
       <v-container class="d-flex align-center py-0">
         <v-img
-          :src="logoSrc"
-          width="48"
-          height="48"
-          class="me-3"
-          alt="AQVC Logo"
+          :src="logoGold"
+          width="160"
+          height="60"
+          contain
+          class="me-3 cursor-pointer"
+          alt="AQVC Logo Gold"
+          @click="currentTab = 'home'"
         />
-        <v-app-bar-title class="font-weight-black text-primary text-uppercase letter-spacing-2">
-          AQVC
-        </v-app-bar-title>
-
+        
         <v-spacer />
 
-        <div class="hidden md:flex items-center">
+        <div class="hidden lg:flex items-center">
           <v-btn variant="text" class="nav-btn" @click="currentTab = 'home'">Início</v-btn>
           <v-btn variant="text" class="nav-btn" @click="currentTab = 'athletes'">Atletas</v-btn>
           <v-btn variant="text" class="nav-btn" @click="currentTab = 'competitions'">Competições</v-btn>
           <v-btn variant="text" class="nav-btn" @click="currentTab = 'partners'">Parcerias</v-btn>
-          <v-btn variant="text" class="nav-btn" @click="currentTab = 'admin'"><v-icon>mdi-shield-account</v-icon></v-btn>
+          <v-btn variant="tonal" color="primary" class="nav-btn ms-2 px-6" rounded="pill" @click="currentTab = 'admin'">
+            <v-icon start>mdi-shield-account</v-icon>
+            Admin
+          </v-btn>
         </div>
 
-        <div class="md:hidden">
+        <div class="lg:hidden">
           <v-menu>
           <template v-slot:activator="{ props }">
             <v-btn icon="mdi-menu" v-bind="props" color="primary"></v-btn>
@@ -55,25 +57,22 @@
 
     <v-main class="background-main">
       <v-fade-transition mode="out-in">
-        <div v-if="currentTab === 'home'" key="home" class="fill-height d-flex align-center">
+        <div v-if="currentTab === 'home'" key="home" class="min-h-[80vh] pt-20 md:pt-24 d-flex align-center">
           <v-container>
             <v-row align="center" justify="center">
               <v-col cols="12" md="8" class="text-center">
                 <v-img
-                  :src="logoSrc"
+                  :src="logoGold"
                   max-width="320"
                   class="mx-auto mb-8 floating-animation"
-                  alt="AQVC Fox Mascot"
+                  alt="AQVC Gold Logo"
                 />
                 
                 <v-card flat class="glass-card pa-4 pa-sm-8 rounded-xl border-primary">
-                  <h1 class="text-5xl md:text-9xl font-black text-primary mb-4 text-glow">
-                    AQVC
-                  </h1>
                   <h2 class="text-xl md:text-4xl text-white font-medium mb-6">
                     Associação Quixadaense de Voleibol e Cidadania
                   </h2>
-                  <p class="text-base md:text-lg text-grey-lighten-2 mb-8 md:mb-10 max-w-2xl mx-auto opacity-90 px-2">
+                  <p class="text-base md:text-lg text-grey-lighten-2 mb-8 md:mb-10 max-w-2xl mx-auto opacity-90 px-2 text-justify">
                     Transformando vidas através do esporte. Nossa missão é unir o vôlei e a cidadania em Quixadá para construir um futuro brilhante para nossos atletas.
                   </p>
                   
@@ -159,7 +158,7 @@
         <v-row>
           <v-col cols="12" md="4" class="text-center text-md-left">
             <div class="d-flex align-center justify-center justify-md-start mb-4">
-              <v-img :src="logoSrc" width="40" height="40" class="me-2" />
+              <v-img :src="logoFull" width="50" height="50" class="me-2 rounded" />
               <div class="text-h5 text-primary font-weight-black">AQVC</div>
             </div>
             <p class="text-caption text-grey-lighten-1">
@@ -189,12 +188,14 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, onMounted } from 'vue'
-  import AthleteRegistration from '@/components/AthleteRegistration.vue'
-  import AdminPanel from '@/components/AdminPanel.vue'
-  import logoSrc from '@/assets/aqvc_mascot_logo.png'
-  import { db } from '@/plugins/firebase'
-  import { collection, query, getDocs } from 'firebase/firestore'
+  import logoFull from '@/assets/aqvc_full_logo.jpg'
+import logoGold from '@/assets/aqvc_logo_gold.png'
+import logoHorizontal from '@/assets/logo_horizontal.png'
+import AdminPanel from '@/components/AdminPanel.vue'
+import AthleteRegistration from '@/components/AthleteRegistration.vue'
+import { db } from '@/plugins/firebase'
+import { collection, getDocs, query } from 'firebase/firestore'
+import { onMounted, ref } from 'vue'
 
   const currentTab = ref('home')
   const partners = ref<any[]>([])
@@ -234,6 +235,7 @@ body {
 .glass-bar {
   background: rgba(13, 27, 42, 0.8) !important;
   backdrop-filter: blur(10px);
+  z-index: 1000 !important;
 }
 
 .glass-card {
@@ -277,6 +279,10 @@ body {
 .scale-110 {
   transform: scale(1.1);
   transition: transform 0.3s ease;
+}
+
+.cursor-pointer {
+  cursor: pointer;
 }
 
 .nav-btn {

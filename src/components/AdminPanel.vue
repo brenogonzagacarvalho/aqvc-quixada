@@ -164,38 +164,70 @@
     </v-row>
 
     <!-- Details Dialog -->
-    <v-dialog v-model="detailsDialog" max-width="600">
-      <v-card v-if="selectedAthlete" class="glass-card rounded-xl pa-6 border-primary">
-        <div class="text-center mb-6">
-          <v-avatar size="150" class="border-primary mb-4" border="2">
-            <v-img :src="selectedAthlete.photoUrl" cover />
-          </v-avatar>
-          <h2 class="text-h4 font-weight-black text-primary">{{ selectedAthlete.name }}</h2>
-          <p class="text-subtitle-1 text-grey">Ficha do Atleta</p>
-        </div>
-        
-        <v-row>
-          <v-col cols="6">
-            <div class="text-caption text-primary font-weight-bold">CPF</div>
-            <div class="text-body-1 text-white mb-2">{{ selectedAthlete.cpf }}</div>
-            <div class="text-caption text-primary font-weight-bold">RG</div>
-            <div class="text-body-1 text-white mb-2">{{ selectedAthlete.rg }}</div>
-            <div class="text-caption text-primary font-weight-bold">DATA NASC.</div>
-            <div class="text-body-1 text-white">{{ selectedAthlete.birthDate }}</div>
-          </v-col>
-          <v-col cols="6">
-            <div class="text-caption text-primary font-weight-bold">ALTURA</div>
-            <div class="text-body-1 text-white mb-2">{{ selectedAthlete.height }} cm</div>
-            <div class="text-caption text-primary font-weight-bold">PESO</div>
-            <div class="text-body-1 text-white mb-2">{{ selectedAthlete.peso || selectedAthlete.weight }} kg</div>
-            <div class="text-caption text-primary font-weight-bold">DATA CADASTRO</div>
-            <div class="text-body-1 text-white">
-              {{ formatCreatedAt(selectedAthlete.createdAt) }}
-            </div>
-          </v-col>
-        </v-row>
+    <v-dialog v-model="detailsDialog" max-width="500">
+      <v-card v-if="selectedAthlete" class="glass-card rounded-xl border-primary overflow-hidden">
+        <v-toolbar color="secondary" border="primary" density="compact">
+          <v-toolbar-title class="text-button font-weight-black text-primary">DETALHES DO ATLETA</v-toolbar-title>
+          <v-spacer></v-spacer>
+          <v-btn icon="mdi-close" variant="text" color="primary" @click="detailsDialog = false"></v-btn>
+        </v-toolbar>
 
-        <v-btn block color="primary" class="mt-8 rounded-pill" @click="detailsDialog = false">FECHAR</v-btn>
+        <div class="pa-8">
+          <div class="text-center mb-6">
+            <v-avatar size="140" class="elevation-10 photo-avatar-border mb-4 mx-auto" style="display: block;">
+              <v-img 
+                :src="selectedAthlete.photoUrl" 
+                cover 
+                class="bg-secondary"
+              >
+                <template v-slot:placeholder>
+                  <v-row class="fill-height ma-0" align="center" justify="center">
+                    <v-icon size="64" color="primary">mdi-account</v-icon>
+                  </v-row>
+                </template>
+              </v-img>
+            </v-avatar>
+            <h2 class="text-h4 font-weight-black text-primary">{{ selectedAthlete.name }}</h2>
+            <v-chip color="primary" variant="tonal" size="small" class="mt-2 font-weight-bold">ATLETA AQVC</v-chip>
+          </div>
+          
+          <v-divider class="mb-8 opacity-20"></v-divider>
+
+          <v-row dense class="px-4">
+            <v-col cols="12" sm="6" class="text-center text-sm-left mb-4 mb-sm-0">
+              <div class="mb-4">
+                <div class="text-primary text-caption font-weight-bold text-uppercase">CPF</div>
+                <div class="text-white text-h6 font-weight-medium">{{ selectedAthlete.cpf }}</div>
+              </div>
+              <div class="mb-4">
+                <div class="text-primary text-caption font-weight-bold text-uppercase">RG</div>
+                <div class="text-white text-h6 font-weight-medium">{{ selectedAthlete.rg }}</div>
+              </div>
+              <div>
+                <div class="text-primary text-caption font-weight-bold text-uppercase">Nascimento</div>
+                <div class="text-white text-h6 font-weight-medium">{{ selectedAthlete.birthDate }}</div>
+              </div>
+            </v-col>
+            <v-col cols="12" sm="6" class="text-center text-sm-left">
+              <div class="mb-4">
+                <div class="text-primary text-caption font-weight-bold text-uppercase">Altura</div>
+                <div class="text-white text-h6 font-weight-medium">{{ selectedAthlete.height }} cm</div>
+              </div>
+              <div class="mb-4">
+                <div class="text-primary text-caption font-weight-bold text-uppercase">Peso</div>
+                <div class="text-white text-h6 font-weight-medium">{{ selectedAthlete.peso || selectedAthlete.weight }} kg</div>
+              </div>
+              <div>
+                <div class="text-primary text-caption font-weight-bold text-uppercase">Cadastro</div>
+                <div class="text-white text-h6 font-weight-medium">
+                  {{ formatCreatedAt(selectedAthlete.createdAt) }}
+                </div>
+              </div>
+            </v-col>
+          </v-row>
+
+          <v-btn block color="primary" variant="elevated" size="large" class="mt-10 rounded-pill font-weight-black" @click="detailsDialog = false">FECHAR</v-btn>
+        </div>
       </v-card>
     </v-dialog>
   </v-container>
@@ -333,6 +365,8 @@ const calculateAge = (birthDate) => {
 }
 
 const viewDetails = (athlete) => {
+  console.log("Visualizando detalhes do atleta:", athlete);
+  console.log("URL da foto:", athlete.photoUrl);
   selectedAthlete.value = athlete
   detailsDialog.value = true
 }
@@ -362,5 +396,14 @@ const viewDetails = (athlete) => {
 
 .border-primary {
   border: 1px solid #FFD700 !important;
+}
+
+.photo-avatar-border {
+  border: 3px solid #FFD700;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.opacity-100 {
+  opacity: 1 !important;
 }
 </style>

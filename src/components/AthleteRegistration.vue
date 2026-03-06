@@ -20,6 +20,7 @@
               label="Clique para enviar foto"
               prepend-icon="mdi-camera"
               accept="image/*"
+              :rules="[v => !!v || 'A foto é obrigatória']"
               @update:model-value="onPhotoChange"
               variant="solo"
               density="compact"
@@ -173,8 +174,8 @@ const onPhotoChange = (file: File | File[]) => {
 }
 
 const submitForm = async () => {
-  if (!athlete.name || !athlete.cpf) {
-    snackbarText.value = 'Por favor, preencha os campos obrigatórios.'
+  if (!athlete.name || !athlete.cpf || !photo.value) {
+    snackbarText.value = 'Por favor, preencha todos os campos e envie a foto.'
     snackbarColor.value = 'warning'
     snackbar.value = true
     return
@@ -185,11 +186,14 @@ const submitForm = async () => {
     let photoUrl = ''
     
     // Upload photo if exists
-    if (photo.value && photo.value[0]) {
-      const file = photo.value[0]
-      const fileRef = storageRef(storage, `athletes/${Date.now()}_${file.name}`)
-      await uploadBytes(fileRef, file)
-      photoUrl = await getDownloadURL(fileRef)
+    if (photo.value) {
+      const file = Array.isArray(photo.value) ? photo.value[0] : photo.value
+      if (file) {
+        const fileRef = storageRef(storage, `athletes/${Date.now()}_${file.name}`)
+        const uploadResult = await uploadBytes(fileRef, file)
+        photoUrl = await getDownloadURL(uploadResult.ref)
+        console.log("Foto submetida com sucesso. URL:", photoUrl)
+      }
     }
 
     // Save to Firestore
