@@ -1,12 +1,5 @@
 <template>
   <v-app>
-    <!-- Background Stars Overlay -->
-    <div class="stars-container">
-      <div class="stars"></div>
-      <div class="stars2"></div>
-      <div class="stars3"></div>
-    </div>
-
     <v-app-bar flat color="secondary" border class="glass-bar" height="80">
       <v-container class="d-flex align-center py-0">
         <v-img :src="logoGold" width="160" height="60" contain class="me-3 cursor-pointer" alt="AQVC Logo Gold"
@@ -49,6 +42,12 @@
     </v-app-bar>
 
     <v-main class="background-main">
+      <div class="court-background">
+        <div class="court-line court-line-1"></div>
+        <div class="court-line court-line-2"></div>
+        <div class="court-circle"></div>
+        <div class="court-grid"></div>
+      </div>
       <v-fade-transition mode="out-in">
         <div v-if="currentTab === 'home'" key="home" class="min-h-[80vh] pt-20 md:pt-24 d-flex align-center">
           <v-container>
@@ -207,7 +206,9 @@ body {
 }
 
 .background-main {
-  background: radial-gradient(circle at 50% 50%, #1B263B 0%, #0B1A30 100%) !important;
+  background: radial-gradient(circle at 0% 0%, #0d1b2a 0%, #030712 100%) !important;
+  position: relative;
+  z-index: 1;
 }
 
 /* Glassmorphism */
@@ -282,9 +283,9 @@ body {
   }
 }
 
-/* Stars Background */
-.stars-container {
-  position: fixed;
+/* Court Background Decorations */
+.court-background {
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
@@ -292,83 +293,49 @@ body {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  opacity: 0.4;
 }
 
-@function multiple-box-shadow ($n) {
-  $value: '#{random(2000)}px #{random(2000)}px #FFF';
-
-  @for $i from 2 through $n {
-    $value: '#{$value} , #{random(2000)}px #{random(2000)}px #FFF';
-  }
-
-  @return unquote($value);
+.court-line {
+  position: absolute;
+  background: #FFD700;
+  opacity: 0.3;
 }
 
-$shadows-small: multiple-box-shadow(700);
-$shadows-medium: multiple-box-shadow(200);
-$shadows-big: multiple-box-shadow(100);
-
-.stars {
-  width: 1px;
-  height: 1px;
-  background: transparent;
-  box-shadow: $shadows-small;
-  animation: animStar 50s linear infinite;
-
-  &:after {
-    content: " ";
-    position: absolute;
-    top: 2000px;
-    width: 1px;
-    height: 1px;
-    background: transparent;
-    box-shadow: $shadows-small;
-  }
-}
-
-.stars2 {
-  width: 2px;
+.court-line-1 {
+  width: 200%;
   height: 2px;
-  background: transparent;
-  box-shadow: $shadows-medium;
-  animation: animStar 100s linear infinite;
-
-  &:after {
-    content: " ";
-    position: absolute;
-    top: 2000px;
-    width: 2px;
-    height: 2px;
-    background: transparent;
-    box-shadow: $shadows-medium;
-  }
+  top: 30%;
+  left: -50%;
+  transform: rotate(-15deg);
 }
 
-.stars3 {
-  width: 3px;
-  height: 3px;
-  background: transparent;
-  box-shadow: $shadows-big;
-  animation: animStar 150s linear infinite;
-
-  &:after {
-    content: " ";
-    position: absolute;
-    top: 2000px;
-    width: 3px;
-    height: 3px;
-    background: transparent;
-    box-shadow: $shadows-big;
-  }
+.court-line-2 {
+  width: 200%;
+  height: 2px;
+  top: 70%;
+  left: -50%;
+  transform: rotate(-15deg);
 }
 
-@keyframes animStar {
-  from {
-    transform: translateY(0px);
-  }
+.court-circle {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border: 2px solid #FFD700;
+  border-radius: 50%;
+  top: 50%;
+  left: 90%;
+  transform: translate(-50%, -50%);
+}
 
-  to {
-    transform: translateY(-2000px);
-  }
+.court-grid {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(255, 215, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 215, 0, 0.05) 1px, transparent 1px);
+  background-size: 100px 100px;
 }
 </style>
