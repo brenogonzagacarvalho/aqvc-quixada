@@ -9,16 +9,9 @@
 
     <v-app-bar flat color="secondary" border class="glass-bar" height="80">
       <v-container class="d-flex align-center py-0">
-        <v-img
-          :src="logoGold"
-          width="160"
-          height="60"
-          contain
-          class="me-3 cursor-pointer"
-          alt="AQVC Logo Gold"
-          @click="currentTab = 'home'"
-        />
-        
+        <v-img :src="logoGold" width="160" height="60" contain class="me-3 cursor-pointer" alt="AQVC Logo Gold"
+          @click="currentTab = 'home'" />
+
         <v-spacer />
 
         <div class="hidden lg:flex items-center">
@@ -34,22 +27,22 @@
 
         <div class="lg:hidden">
           <v-menu>
-          <template v-slot:activator="{ props }">
-            <v-btn icon="mdi-menu" v-bind="props" color="primary"></v-btn>
-          </template>
-          <v-list bg-color="secondary">
-            <v-list-item @click="currentTab = 'home'">Início</v-list-item>
-            <v-list-item @click="currentTab = 'athletes'">Atletas</v-list-item>
-            <v-list-item @click="currentTab = 'competitions'">Competições</v-list-item>
-            <v-list-item @click="currentTab = 'partners'">Parcerias</v-list-item>
-            <v-divider class="my-2"></v-divider>
-            <v-list-item @click="currentTab = 'admin'">
-              <template v-slot:prepend>
-                <v-icon color="primary">mdi-shield-account</v-icon>
-              </template>
-              Painel Admin
-            </v-list-item>
-          </v-list>
+            <template v-slot:activator="{ props }">
+              <v-btn icon="mdi-menu" v-bind="props" color="primary"></v-btn>
+            </template>
+            <v-list bg-color="secondary">
+              <v-list-item @click="currentTab = 'home'">Início</v-list-item>
+              <v-list-item @click="currentTab = 'athletes'">Atletas</v-list-item>
+              <v-list-item @click="currentTab = 'competitions'">Competições</v-list-item>
+              <v-list-item @click="currentTab = 'partners'">Parcerias</v-list-item>
+              <v-divider class="my-2"></v-divider>
+              <v-list-item @click="currentTab = 'admin'">
+                <template v-slot:prepend>
+                  <v-icon color="primary">mdi-shield-account</v-icon>
+                </template>
+                Painel Admin
+              </v-list-item>
+            </v-list>
           </v-menu>
         </div>
       </v-container>
@@ -61,39 +54,26 @@
           <v-container>
             <v-row align="center" justify="center">
               <v-col cols="12" md="8" class="text-center">
-                <v-img
-                  :src="logoGold"
-                  max-width="320"
-                  class="mx-auto mb-8 floating-animation"
-                  alt="AQVC Gold Logo"
-                />
-                
+                <v-img :src="logoGold" max-width="320" class="mx-auto mb-8 floating-animation" alt="AQVC Gold Logo" />
+
                 <v-card flat class="glass-card pa-4 pa-sm-8 rounded-xl border-primary">
                   <h2 class="text-xl md:text-4xl text-white font-medium mb-6">
                     Associação Quixadaense de Voleibol e Cidadania
                   </h2>
-                  <p class="text-base md:text-lg text-grey-lighten-2 mb-8 md:mb-10 max-w-2xl mx-auto opacity-90 px-2 text-justify">
-                    Transformando vidas através do esporte. Nossa missão é unir o vôlei e a cidadania em Quixadá para construir um futuro brilhante para nossos atletas.
+                  <p
+                    class="text-base md:text-lg text-grey-lighten-2 mb-8 md:mb-10 max-w-2xl mx-auto opacity-90 px-2 text-justify">
+                    Transformando vidas através do esporte. Nossa missão é unir o vôlei e a cidadania em Quixadá para
+                    construir um futuro brilhante para nossos atletas.
                   </p>
-                  
+
                   <div class="d-flex flex-wrap justify-center gap-4">
-                    <v-btn
-                      color="primary"
-                      size="x-large"
-                      rounded="pill"
-                      class="px-8 font-weight-black elevation-8 scale-hover"
-                      @click="currentTab = 'athletes'"
-                    >
+                    <v-btn color="primary" size="x-large" rounded="pill"
+                      class="px-8 font-weight-black elevation-8 scale-hover" @click="currentTab = 'athletes'">
                       <v-icon start>mdi-account-plus</v-icon>
                       Ficha do Atleta
                     </v-btn>
-                    <v-btn
-                      variant="outlined"
-                      color="primary"
-                      size="x-large"
-                      rounded="pill"
-                      class="px-8 font-weight-bold"
-                    >
+                    <v-btn variant="outlined" color="primary" size="x-large" rounded="pill"
+                      class="px-8 font-weight-bold">
                       Ver Competições
                     </v-btn>
                   </div>
@@ -134,7 +114,8 @@
             <v-row v-if="partners.length > 0" class="mt-8">
               <v-col v-for="partner in partners" :key="partner.id" cols="6" sm="4" md="2">
                 <v-hover v-slot="{ isHovering, props }">
-                  <v-card v-bind="props" flat class="pa-4 bg-transparent text-center" :class="{ 'scale-110': isHovering }">
+                  <v-card v-bind="props" flat class="pa-4 bg-transparent text-center"
+                    :class="{ 'scale-110': isHovering }">
                     <v-img :src="partner.logoUrl" height="60" contain class="mb-2 opacity-80" />
                     <div class="text-caption text-white font-weight-bold">{{ partner.name }}</div>
                   </v-card>
@@ -158,7 +139,6 @@
         <v-row>
           <v-col cols="12" md="4" class="text-center text-md-left">
             <div class="d-flex align-center justify-center justify-md-start mb-4">
-              <v-img :src="logoFull" width="50" height="50" class="me-2 rounded" />
               <div class="text-h5 text-primary font-weight-black">AQVC</div>
             </div>
             <p class="text-caption text-grey-lighten-1">
@@ -174,8 +154,9 @@
           </v-col>
           <v-col cols="12" md="4" class="text-center text-md-right">
             <div class="text-h6 text-primary mb-4">Siga-nos</div>
-            <v-btn link="https://www.instagram.com/aqvc.quixada/" icon="mdi-instagram" variant="text" color="primary"></v-btn>
-          
+            <v-btn href="https://www.instagram.com/aqvc.quixada/" target="_blank" icon="mdi-instagram" variant="text"
+              color="primary"></v-btn>
+
           </v-col>
         </v-row>
         <v-divider class="my-6 bg-primary opacity-20"></v-divider>
@@ -188,31 +169,29 @@
 </template>
 
 <script lang="ts" setup>
-  import logoFull from '@/assets/aqvc_full_logo.jpg'
 import logoGold from '@/assets/aqvc_logo_gold.png'
-import logoHorizontal from '@/assets/logo_horizontal.png'
 import AdminPanel from '@/components/AdminPanel.vue'
 import AthleteRegistration from '@/components/AthleteRegistration.vue'
 import { db } from '@/plugins/firebase'
 import { collection, getDocs, query } from 'firebase/firestore'
 import { onMounted, ref } from 'vue'
 
-  const currentTab = ref('home')
-  const partners = ref<any[]>([])
+const currentTab = ref('home')
+const partners = ref<any[]>([])
 
-  const fetchPartners = async () => {
-    try {
-      const q = query(collection(db, 'partners'))
-      const querySnapshot = await getDocs(q)
-      partners.value = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
-    } catch (err) {
-      console.error("Error fetching partners:", err)
-    }
+const fetchPartners = async () => {
+  try {
+    const q = query(collection(db, 'partners'))
+    const querySnapshot = await getDocs(q)
+    partners.value = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
+  } catch (err) {
+    console.error("Error fetching partners:", err)
   }
+}
 
-  onMounted(() => {
-    fetchPartners()
-  })
+onMounted(() => {
+  fetchPartners()
+})
 </script>
 
 <style lang="scss">
@@ -264,13 +243,22 @@ body {
 }
 
 @keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
-  100% { transform: translateY(0px); }
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
 }
 
 .scale-hover {
   transition: transform 0.3s ease;
+
   &:hover {
     transform: scale(1.05);
   }
@@ -288,6 +276,7 @@ body {
 .nav-btn {
   font-weight: 700 !important;
   transition: color 0.3s ease;
+
   &:hover {
     color: var(--v-theme-primary) !important;
   }
@@ -307,15 +296,17 @@ body {
 
 @function multiple-box-shadow ($n) {
   $value: '#{random(2000)}px #{random(2000)}px #FFF';
+
   @for $i from 2 through $n {
     $value: '#{$value} , #{random(2000)}px #{random(2000)}px #FFF';
   }
+
   @return unquote($value);
 }
 
-$shadows-small:  multiple-box-shadow(700);
+$shadows-small: multiple-box-shadow(700);
 $shadows-medium: multiple-box-shadow(200);
-$shadows-big:    multiple-box-shadow(100);
+$shadows-big: multiple-box-shadow(100);
 
 .stars {
   width: 1px;
@@ -323,6 +314,7 @@ $shadows-big:    multiple-box-shadow(100);
   background: transparent;
   box-shadow: $shadows-small;
   animation: animStar 50s linear infinite;
+
   &:after {
     content: " ";
     position: absolute;
@@ -340,6 +332,7 @@ $shadows-big:    multiple-box-shadow(100);
   background: transparent;
   box-shadow: $shadows-medium;
   animation: animStar 100s linear infinite;
+
   &:after {
     content: " ";
     position: absolute;
@@ -357,6 +350,7 @@ $shadows-big:    multiple-box-shadow(100);
   background: transparent;
   box-shadow: $shadows-big;
   animation: animStar 150s linear infinite;
+
   &:after {
     content: " ";
     position: absolute;
@@ -369,7 +363,12 @@ $shadows-big:    multiple-box-shadow(100);
 }
 
 @keyframes animStar {
-  from { transform: translateY(0px); }
-  to { transform: translateY(-2000px); }
+  from {
+    transform: translateY(0px);
+  }
+
+  to {
+    transform: translateY(-2000px);
+  }
 }
 </style>

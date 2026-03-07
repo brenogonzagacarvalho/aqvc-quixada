@@ -6,25 +6,10 @@
         <v-card class="glass-card pa-8 rounded-xl text-center">
           <v-icon size="64" color="primary" class="mb-4">mdi-lock-outline</v-icon>
           <h2 class="text-h4 font-weight-black text-primary mb-6">ÁREA RESTRITA</h2>
-          <v-text-field
-            v-model="password"
-            label="Senha de Acesso"
-            type="password"
-            bg-color="rgba(255,255,255,0.05)"
-            color="primary"
-            variant="outlined"
-            @keyup.enter="login"
-            class="mb-4"
-          ></v-text-field>
-          <v-btn
-            color="primary"
-            block
-            size="large"
-            rounded="pill"
-            class="font-weight-black"
-            @click="login"
-            :loading="loading"
-          >
+          <v-text-field v-model="password" label="Senha de Acesso" type="password" bg-color="rgba(255,255,255,0.05)"
+            color="primary" variant="outlined" @keyup.enter="login" class="mb-4"></v-text-field>
+          <v-btn color="primary" block size="large" rounded="pill" class="font-weight-black" @click="login"
+            :loading="loading">
             ENTRAR
           </v-btn>
           <v-alert v-if="error" type="error" variant="tonal" class="mt-4 text-caption">
@@ -77,7 +62,7 @@
                         <v-img :src="athlete.photoUrl || '/placeholder-avatar.png'" cover />
                       </v-avatar>
                     </td>
-                    <td>{{ athlete.name }}</td>
+                    <td class="text-capitalize">{{ athlete.name }}</td>
                     <td>{{ athlete.cpf }}</td>
                     <td>{{ calculateAge(athlete.birthDate) }} anos</td>
                     <td>
@@ -100,30 +85,21 @@
               <v-col cols="12" md="4">
                 <v-card class="glass-card pa-6 rounded-xl mb-6">
                   <h3 class="text-h5 font-weight-black text-primary mb-4">NOVA PARCERIA</h3>
-                  <v-text-field v-model="newPartner.name" label="Nome da Empresa" variant="outlined" class="mb-2"></v-text-field>
-                  <v-text-field v-model="newPartner.siteUrl" label="Link do Site (Opcional)" variant="outlined" class="mb-2"></v-text-field>
-                  
+                  <v-text-field v-model="newPartner.name" label="Nome da Empresa" variant="outlined"
+                    class="mb-2"></v-text-field>
+                  <v-text-field v-model="newPartner.siteUrl" label="Link do Site (Opcional)" variant="outlined"
+                    class="mb-2"></v-text-field>
+
                   <div class="mb-4">
                     <p class="text-caption text-grey mb-2">Logo do Parceiro</p>
-                    <v-file-input
-                      label="Upload Logo"
-                      prepend-icon="mdi-camera"
-                      variant="outlined"
-                      accept="image/*"
-                      @change="onLogoChange"
-                      v-model="logoFile"
-                    ></v-file-input>
-                    <v-img v-if="logoPreview" :src="logoPreview" max-height="100" class="mt-2 rounded-lg border-primary"></v-img>
+                    <v-file-input label="Upload Logo" prepend-icon="mdi-camera" variant="outlined" accept="image/*"
+                      @change="onLogoChange" v-model="logoFile"></v-file-input>
+                    <v-img v-if="logoPreview" :src="logoPreview" max-height="100"
+                      class="mt-2 rounded-lg border-primary"></v-img>
                   </div>
 
-                  <v-btn
-                    color="primary"
-                    block
-                    rounded="pill"
-                    class="font-weight-black"
-                    @click="addPartner"
-                    :loading="loading"
-                  >
+                  <v-btn color="primary" block rounded="pill" class="font-weight-black" @click="addPartner"
+                    :loading="loading">
                     CADASTRAR PARCEIRO
                   </v-btn>
                 </v-card>
@@ -140,14 +116,8 @@
                         <v-card border color="transparent" class="pa-4 text-center partner-item">
                           <v-img :src="partner.logoUrl" height="80" contain class="mb-3"></v-img>
                           <div class="text-subtitle-1 font-weight-bold text-white">{{ partner.name }}</div>
-                          <v-btn
-                            icon="mdi-delete"
-                            size="x-small"
-                            color="error"
-                            variant="tonal"
-                            class="mt-2"
-                            @click="deletePartner(partner)"
-                          ></v-btn>
+                          <v-btn icon="mdi-delete" size="x-small" color="error" variant="tonal" class="mt-2"
+                            @click="deletePartner(partner)"></v-btn>
                         </v-card>
                       </v-col>
                     </v-row>
@@ -166,20 +136,15 @@
     <!-- Details Dialog -->
     <v-dialog v-model="detailsDialog" max-width="500">
       <v-card v-if="selectedAthlete" class="glass-card rounded-xl border-primary overflow-hidden">
-        <v-toolbar color="secondary" border="primary" density="compact">
-          <v-toolbar-title class="text-button font-weight-black text-primary">DETALHES DO ATLETA</v-toolbar-title>
-          <v-spacer></v-spacer>
+        <div class="d-flex align-center justify-space-between pa-4 bg-secondary">
+          <div class="text-h6 font-weight-black text-primary px-2">DETALHES DO ATLETA</div>
           <v-btn icon="mdi-close" variant="text" color="primary" @click="detailsDialog = false"></v-btn>
-        </v-toolbar>
+        </div>
 
         <div class="pa-8">
           <div class="text-center mb-6">
             <v-avatar size="140" class="elevation-10 photo-avatar-border mb-4 mx-auto" style="display: block;">
-              <v-img 
-                :src="selectedAthlete.photoUrl" 
-                cover 
-                class="bg-secondary"
-              >
+              <v-img :src="selectedAthlete.photoUrl" cover class="bg-secondary">
                 <template v-slot:placeholder>
                   <v-row class="fill-height ma-0" align="center" justify="center">
                     <v-icon size="64" color="primary">mdi-account</v-icon>
@@ -187,10 +152,10 @@
                 </template>
               </v-img>
             </v-avatar>
-            <h2 class="text-h4 font-weight-black text-primary">{{ selectedAthlete.name }}</h2>
+            <h2 class="text-h4 font-weight-black text-primary text-capitalize">{{ selectedAthlete.name }}</h2>
             <v-chip color="primary" variant="tonal" size="small" class="mt-2 font-weight-bold">ATLETA AQVC</v-chip>
           </div>
-          
+
           <v-divider class="mb-8 opacity-20"></v-divider>
 
           <v-row dense class="px-4">
@@ -215,7 +180,8 @@
               </div>
               <div class="mb-4">
                 <div class="text-primary text-caption font-weight-bold text-uppercase">Peso</div>
-                <div class="text-white text-h6 font-weight-medium">{{ selectedAthlete.peso || selectedAthlete.weight }} kg</div>
+                <div class="text-white text-h6 font-weight-medium">{{ selectedAthlete.peso || selectedAthlete.weight }}
+                  kg</div>
               </div>
               <div>
                 <div class="text-primary text-caption font-weight-bold text-uppercase">Cadastro</div>
@@ -226,7 +192,8 @@
             </v-col>
           </v-row>
 
-          <v-btn block color="primary" variant="elevated" size="large" class="mt-10 rounded-pill font-weight-black" @click="detailsDialog = false">FECHAR</v-btn>
+          <v-btn block color="primary" variant="elevated" size="large" class="mt-10 rounded-pill font-weight-black"
+            @click="detailsDialog = false">FECHAR</v-btn>
         </div>
       </v-card>
     </v-dialog>
@@ -234,10 +201,10 @@
 </template>
 
 <script setup>
-import { ref, onMounted, reactive } from 'vue'
 import { db, storage } from '@/plugins/firebase'
-import { collection, query, orderBy, getDocs, addDoc, deleteDoc, doc, Timestamp } from 'firebase/firestore'
-import { ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage'
+import { addDoc, collection, deleteDoc, doc, getDocs, orderBy, query, Timestamp } from 'firebase/firestore'
+import { getDownloadURL, ref as storageRef, uploadBytes } from 'firebase/storage'
+import { reactive, ref } from 'vue'
 
 const isAuthenticated = ref(false)
 const password = ref('')
@@ -300,7 +267,7 @@ const onLogoChange = (e) => {
 
 const addPartner = async () => {
   if (!newPartner.name || !logoFile.value) return
-  
+
   loading.value = true
   try {
     // 1. Upload Logo
@@ -381,6 +348,7 @@ const viewDetails = (athlete) => {
 
 .athlete-row {
   transition: background 0.3s ease;
+
   &:hover {
     background: rgba(255, 215, 0, 0.05);
   }
@@ -388,6 +356,7 @@ const viewDetails = (athlete) => {
 
 .partner-item {
   transition: transform 0.3s ease;
+
   &:hover {
     transform: translateY(-5px);
     background: rgba(255, 215, 0, 0.05) !important;
