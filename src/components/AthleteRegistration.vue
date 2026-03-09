@@ -1,9 +1,9 @@
 <template>
   <v-card class="glass-card pa-8 rounded-xl elevation-12">
-    <div class="text-center mb-8">
-      <v-icon color="primary" size="48" class="mb-2">mdi-account-details</v-icon>
-      <h3 class="text-h4 font-weight-black text-white">DADOS DO ATLETA</h3>
-      <p class="text-grey-lighten-1">Preencha as informações conforme o documento oficial</p>
+    <div class="text-center mb-12">
+      <v-icon color="primary" size="64" class="mb-4">mdi-account-details</v-icon>
+      <h3 class="text-h3 font-weight-black text-white mb-2">DADOS DO ATLETA</h3>
+      <p class="text-h6 text-grey-lighten-1 opacity-80">Preencha as informações conforme o documento oficial</p>
     </div>
 
     <v-form ref="form" v-model="valid" @submit.prevent="submitForm">
@@ -55,8 +55,10 @@
             variant="outlined"
             base-color="primary"
             color="primary"
-            :rules="[v => !!v || 'CPF é obrigatório']"
+            :rules="[v => !!v || 'CPF é obrigatório', v => /^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(v) || 'CPF inválido']"
             rounded="lg"
+            @input="formatCPF"
+            maxlength="14"
           />
         </v-col>
 
@@ -68,6 +70,32 @@
             base-color="primary"
             color="primary"
             :rules="[v => !!v || 'Identidade é obrigatória']"
+            rounded="lg"
+          />
+        </v-col>
+
+        <v-col cols="12" md="6">
+          <v-select
+            v-model="athlete.category"
+            :items="['Sub-13', 'Sub-15', 'Sub-17', 'Sub-19', 'Adulto', 'Master']"
+            label="Categoria"
+            variant="outlined"
+            base-color="primary"
+            color="primary"
+            :rules="[v => !!v || 'Categoria é obrigatória']"
+            rounded="lg"
+          />
+        </v-col>
+
+        <v-col cols="12" md="6">
+          <v-text-field
+            v-model="athlete.team"
+            label="Equipe / Nome do Time"
+            placeholder="Ex: Quixadá Vôlei"
+            variant="outlined"
+            base-color="primary"
+            color="primary"
+            :rules="[v => !!v || 'Equipe é obrigatória']"
             rounded="lg"
           />
         </v-col>
@@ -98,7 +126,7 @@
           />
         </v-col>
 
-        <v-col cols="12" md="6">
+        <v-col cols="12" md="6" class="mb-2">
           <v-text-field
             v-model="athlete.weight"
             label="Peso"
@@ -137,7 +165,7 @@
 <script lang="ts" setup>
 import { ref, reactive } from 'vue'
 import { db, storage } from '@/plugins/firebase'
-import { collection, addDoc } from 'firebase/firestore'
+import { collection, addDoc, query, where, getDocs } from 'firebase/firestore'
 import { ref as storageRef, uploadBytes, getDownloadURL } from 'firebase/storage'
 
 const emit = defineEmits(['success'])
@@ -154,6 +182,8 @@ const athlete = reactive({
   birthDate: '',
   height: '',
   weight: '',
+  category: '',
+  team: '',
 })
 
 const snackbar = ref(false)
@@ -173,9 +203,24 @@ const onPhotoChange = (file: File | File[]) => {
   }
 }
 
+const formatCPF = () => {
+  let val = athlete.cpf.replace(/\D/g, '')
+  if (val.length > 11) val = val.slice(0, 11)
+  
+  if (val.length > 9) {
+    athlete.cpf = `${val.slice(0, 3)}.${val.slice(3, 6)}.${val.slice(6, 9)}-${val.slice(9)}`
+  } else if (val.length > 6) {
+    athlete.cpf = `${val.slice(0, 3)}.${val.slice(3, 6)}.${val.slice(6)}`
+  } else if (val.length > 3) {
+    athlete.cpf = `${val.slice(0, 3)}.${val.slice(3)}`
+  } else {
+    athlete.cpf = val
+  }
+}
+
 const submitForm = async () => {
-  if (!athlete.name || !athlete.cpf || !photo.value) {
-    snackbarText.value = 'Por favor, preencha todos os campos e envie a foto.'
+  if (!athlete.name || !athlete.cpf || !photo.value || !athlete.team || !athlete.category) {
+    snackbarText.value = 'Por favor, preencha todos os campos obrigatórios e envie a foto.'
     snackbarColor.value = 'warning'
     snackbar.value = true
     return
@@ -183,6 +228,19 @@ const submitForm = async () => {
   
   loading.value = true
   try {
+    // 1. Check for duplicate CPF
+    const cleanCPF = athlete.cpf.replace(/\D/g, '')
+    const q = query(collection(db, 'athletes'), where('cpfClean', '==', cleanCPF))
+    const querySnapshot = await getDocs(q)
+    
+    if (!querySnapshot.empty) {
+      snackbarText.value = 'Este CPF já está cadastrado no sistema.'
+      snackbarColor.value = 'error'
+      snackbar.value = true
+      loading.value = false
+      return
+    }
+
     let photoUrl = ''
     
     // Upload photo if exists
@@ -199,6 +257,7 @@ const submitForm = async () => {
     // Save to Firestore
     await addDoc(collection(db, 'athletes'), {
       ...athlete,
+      cpfClean: athlete.cpf.replace(/\D/g, ''),
       photoUrl,
       createdAt: new Date()
     })

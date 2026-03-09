@@ -55,9 +55,9 @@
               <v-col cols="12" md="8" class="text-center">
                 <v-img :src="logoGold" max-width="320" class="mx-auto mb-8 floating-animation" alt="AQVC Gold Logo" />
 
-                <v-card flat class="glass-card pa-4 pa-sm-8 rounded-xl border-primary">
-                  <h2 class="text-xl md:text-4xl text-white font-medium mb-6">
-                    Associação Quixadaense de Voleibol e Cidadania
+                <v-card flat class="glass-card pa-12 rounded-xl border-primary shadow-2xl">
+                  <h2 class="text-4xl md:text-5xl text-white font-weight-black mb-8 text-glow">
+                    ASSOCIAÇÃO QUIXADAENSE DE VOLEIBOL E CIDADANIA
                   </h2>
                   <p
                     class="text-base md:text-lg text-grey-lighten-2 mb-8 md:mb-10 max-w-2xl mx-auto opacity-90 px-2 text-justify">
@@ -65,11 +65,11 @@
                     construir um futuro brilhante para nossos atletas.
                   </p>
 
-                  <div class="d-flex flex-wrap justify-center gap-4">
+                  <div class="d-flex flex-wrap justify-center gap-6 mt-6">
                     <v-btn color="primary" size="x-large" rounded="pill"
-                      class="px-8 font-weight-black elevation-8 scale-hover" @click="currentTab = 'athletes'">
+                      class="px-10 font-weight-black elevation-12 scale-hover" @click="currentTab = 'athletes'">
                       <v-icon start>mdi-account-plus</v-icon>
-                      Ficha do Atleta
+                      FICHA DO ATLETA
                     </v-btn>
                     <v-btn variant="outlined" color="primary" size="x-large" rounded="pill"
                       class="px-8 font-weight-bold">
